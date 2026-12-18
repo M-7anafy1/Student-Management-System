@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.university.ui.controller.StudentsController"
+      spacing="16.0"
+      minWidth="0.0"
+      maxWidth="Infinity"
+      styleClass="page-container">
+
+    <!-- Page Header Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12.0" minWidth="0.0">
+        <VBox spacing="2.0" minWidth="0.0">
+            <Label text="Students" styleClass="page-title"/>
+            <Label text="Manage undergraduate, graduate, and part-time student records" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="totalCountLabel" text="Total: 0 students" styleClass="count-pill"/>
+        <HBox alignment="CENTER_LEFT" spacing="8.0" prefWidth="250.0" styleClass="search-box">
+            <SVGPath content="M10.5 3 A7.5 7.5 0 1 0 10.5 18 A7.5 7.5 0 1 0 10.5 3 M16 16 L20.5 20.5"
+                     scaleX="0.72" scaleY="0.72" styleClass="search-icon"/>
+            <TextField fx:id="searchField" promptText="Filter by ID, name, or email..."
+                       HBox.hgrow="ALWAYS" styleClass="search-field"/>
+        </HBox>
+    </HBox>
+
+    <!-- Two-Card Split: Students Table (left) + Student Form (right) -->
+    <HBox spacing="16.0" minWidth="0.0" VBox.vgrow="ALWAYS">
+
+        <!-- Left Card: Students TableView -->
+        <VBox spacing="10.0" minWidth="0.0" HBox.hgrow="ALWAYS" styleClass="card">
+            <Label text="Student Directory" styleClass="section-title"/>
+            <TableView fx:id="studentsTable" minWidth="0.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" minWidth="50.0" prefWidth="75.0"/>
+                    <TableColumn fx:id="nameColumn" text="Name" minWidth="80.0" prefWidth="145.0"/>
+                    <TableColumn fx:id="emailColumn" text="Email" minWidth="95.0" prefWidth="185.0"/>
+                    <TableColumn fx:id="typeColumn" text="Type" minWidth="80.0" prefWidth="115.0"/>
+                    <TableColumn fx:id="maxCreditsColumn" text="Max Credits" minWidth="45.0" prefWidth="80.0"/>
+                    <TableColumn fx:id="thesisTopicColumn" text="Thesis Topic" minWidth="50.0" prefWidth="160.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Right Card: Add / Edit Student Form -->
+        <VBox prefWidth="320.0" minWidth="290.0" maxWidth="350.0" spacing="12.0" styleClass="card">
+            <Label fx:id="formModeLabel" text="Add New Student" styleClass="section-title"/>
+
+            <VBox spacing="4.0">
+                <Label text="Student ID" styleClass="form-label"/>
+                <TextField fx:id="idField" promptText="e.g. S105"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label text="Full Name" styleClass="form-label"/>
+                <TextField fx:id="nameField" promptText="e.g. Maya Adel"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label text="Email Address" styleClass="form-label"/>
+                <TextField fx:id="emailField" promptText="e.g. maya@university.edu"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label text="Student Type" styleClass="form-label"/>
+                <ComboBox fx:id="typeComboBox" promptText="Select student type" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- Shown only when GRADUATE is selected -->
+            <VBox fx:id="thesisTopicContainer" spacing="4.0" visible="false" managed="false">
+                <Label text="Thesis Topic" styleClass="form-label"/>
+                <TextField fx:id="thesisTopicField" promptText="Enter graduate thesis topic"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Button fx:id="addButton" text="Add" maxWidth="Infinity"
+                        GridPane.columnIndex="0" GridPane.rowIndex="0"
+                        onAction="#onAddStudent" styleClass="primary-button"/>
+
+                <Button fx:id="updateButton" text="Update" maxWidth="Infinity"
+                        GridPane.columnIndex="1" GridPane.rowIndex="0"
+                        onAction="#onUpdateStudent" styleClass="primary-button"/>
+
+                <Button fx:id="deleteButton" text="Delete" maxWidth="Infinity"
+                        GridPane.columnIndex="0" GridPane.rowIndex="1"
+                        onAction="#onDeleteStudent" styleClass="danger-button"/>
+
+                <Button text="Clear / New" maxWidth="Infinity"
+                        GridPane.columnIndex="1" GridPane.rowIndex="1"
+                        onAction="#onClearForm" styleClass="secondary-button"/>
+            </GridPane>
+        </VBox>
+
+    </HBox>
+</VBox>

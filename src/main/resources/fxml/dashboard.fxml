@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.university.ui.controller.DashboardController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="dashboard-scroll">
+
+    <VBox spacing="14.0" minWidth="0.0" maxWidth="Infinity" styleClass="page-container">
+
+        <!-- Row 1: Welcome Hero Banner -->
+        <StackPane fx:id="heroBanner" minWidth="0.0" maxWidth="Infinity"
+                   prefHeight="124.0" minHeight="124.0" maxHeight="124.0" styleClass="hero-banner">
+            <Region fx:id="heroImageLayer" minWidth="0.0" maxWidth="Infinity" maxHeight="Infinity"/>
+            <Region minWidth="0.0" maxWidth="Infinity" maxHeight="Infinity" styleClass="hero-overlay"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="16.0" minWidth="0.0" maxWidth="Infinity" styleClass="hero-content">
+                <padding>
+                    <Insets top="16.0" right="24.0" bottom="16.0" left="24.0"/>
+                </padding>
+                <Region prefWidth="4.0" minWidth="4.0" maxWidth="4.0" prefHeight="50.0" maxHeight="50.0"
+                        styleClass="hero-accent-bar"/>
+                <VBox spacing="4.0" minWidth="0.0" HBox.hgrow="ALWAYS">
+                    <Label text="Welcome Back, Admin!" styleClass="hero-title"/>
+                    <Label fx:id="heroSubtitleLabel"
+                           text="Student Management System — Active Strategy: Weighted (20/30/50)"
+                           styleClass="hero-subtitle"/>
+                </VBox>
+                <Button text="Refresh" onAction="#onRefresh" minWidth="-Infinity"
+                        graphicTextGap="8.0" styleClass="hero-refresh-button">
+                    <graphic>
+                        <SVGPath content="M17.65 6.35 A7.95 7.95 0 0 0 12 4 A8 8 0 1 0 19.73 14 H17.65 A6 6 0 1 1 12 6 C13.66 6 15.14 6.69 16.22 7.78 L13 11 H20 V4 Z"
+                                 scaleX="0.7" scaleY="0.7" styleClass="hero-refresh-icon"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </StackPane>
+
+        <!-- Row 2: 4 KPI Stat Cards -->
+        <HBox spacing="14.0" minWidth="0.0" maxWidth="Infinity">
+            <!-- Total Students -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS"
+                  minWidth="0.0" prefWidth="0.0" maxWidth="Infinity" styleClass="kpi-card">
+                <StackPane prefWidth="42.0" prefHeight="42.0" minWidth="42.0" minHeight="42.0"
+                           styleClass="kpi-icon-circle, kpi-icon-blue">
+                    <SVGPath content="M12 12 C14.76 12 17 9.76 17 7 C17 4.24 14.76 2 12 2 C9.24 2 7 4.24 7 7 C7 9.76 9.24 12 12 12 Z M4 20 C4 16.69 7.58 14 12 14 C16.42 14 20 16.69 20 20 Z"
+                             scaleX="0.82" scaleY="0.82" styleClass="kpi-icon-svg"/>
+                </StackPane>
+                <VBox spacing="1.0" minWidth="0.0">
+                    <Label text="Total Students" styleClass="kpi-label"/>
+                    <Label fx:id="totalStudentsLabel" text="0" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Total Courses -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS"
+                  minWidth="0.0" prefWidth="0.0" maxWidth="Infinity" styleClass="kpi-card">
+                <StackPane prefWidth="42.0" prefHeight="42.0" minWidth="42.0" minHeight="42.0"
+                           styleClass="kpi-icon-circle, kpi-icon-emerald">
+                    <SVGPath content="M4 4 H10 C11.1 4 12 4.9 12 6 V19 C12 18.2 11.1 17.5 10 17.5 H4 Z M20 4 H14 C12.9 4 12 4.9 12 6 V19 C12 18.2 12.9 17.5 14 17.5 H20 Z"
+                             scaleX="0.82" scaleY="0.82" styleClass="kpi-icon-svg"/>
+                </StackPane>
+                <VBox spacing="1.0" minWidth="0.0">
+                    <Label text="Total Courses" styleClass="kpi-label"/>
+                    <Label fx:id="totalCoursesLabel" text="0" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Enrollments -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS"
+                  minWidth="0.0" prefWidth="0.0" maxWidth="Infinity" styleClass="kpi-card">
+                <StackPane prefWidth="42.0" prefHeight="42.0" minWidth="42.0" minHeight="42.0"
+                           styleClass="kpi-icon-circle, kpi-icon-purple">
+                    <SVGPath content="M9 3 H15 V5 H19 V21 H5 V5 H9 Z M9 11 L11 13 L15.5 8.5"
+                             scaleX="0.80" scaleY="0.80" styleClass="kpi-icon-svg-stroke"/>
+                </StackPane>
+                <VBox spacing="1.0" minWidth="0.0">
+                    <Label text="Enrollments" styleClass="kpi-label"/>
+                    <Label fx:id="totalEnrollmentsLabel" text="0" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Avg. GPA -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS"
+                  minWidth="0.0" prefWidth="0.0" maxWidth="Infinity" styleClass="kpi-card">
+                <StackPane prefWidth="42.0" prefHeight="42.0" minWidth="42.0" minHeight="42.0"
+                           styleClass="kpi-icon-circle, kpi-icon-amber">
+                    <SVGPath content="M12 2 L14.9 8.2 L21.7 9.1 L16.7 13.8 L18 20.5 L12 17.2 L6 20.5 L7.3 13.8 L2.3 9.1 L9.1 8.2 Z"
+                             scaleX="0.80" scaleY="0.80" styleClass="kpi-icon-svg"/>
+                </StackPane>
+                <VBox spacing="1.0" minWidth="0.0">
+                    <Label text="Avg. GPA" styleClass="kpi-label"/>
+                    <Label fx:id="avgGpaLabel" text="N/A" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+        </HBox>
+
+        <!-- Row 3: Analytics & Schedule (3 Cards) -->
+        <GridPane hgap="14.0" minWidth="0.0" maxWidth="Infinity">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" minWidth="0.0"/>
+                <ColumnConstraints percentWidth="34.67" hgrow="ALWAYS" minWidth="0.0"/>
+                <ColumnConstraints percentWidth="32.00" hgrow="ALWAYS" minWidth="0.0"/>
+            </columnConstraints>
+
+            <!-- Card 1: Enrollment Statistics (Donut Chart) -->
+            <VBox spacing="10.0" minWidth="0.0" GridPane.columnIndex="0" styleClass="card">
+                <Label text="Enrollment Statistics" styleClass="section-title"/>
+                <HBox alignment="CENTER_LEFT" spacing="20.0" minWidth="0.0" VBox.vgrow="ALWAYS">
+                    <StackPane prefWidth="144.0" prefHeight="144.0" minWidth="144.0" minHeight="144.0"
+                               maxWidth="144.0" maxHeight="144.0">
+                        <PieChart fx:id="enrollmentPieChart" labelsVisible="false" legendVisible="false"
+                                  animated="false" prefWidth="144.0" prefHeight="144.0"
+                                  minWidth="144.0" minHeight="144.0" maxWidth="144.0" maxHeight="144.0"
+                                  styleClass="donut-chart"/>
+                        <Circle radius="44.0" styleClass="donut-hole"/>
+                        <VBox alignment="CENTER" spacing="1.0" maxWidth="78.0" mouseTransparent="true">
+                            <Label fx:id="donutTotalLabel" text="0" styleClass="donut-total"/>
+                            <Label fx:id="donutSubLabel" text="Enrollments" wrapText="true"
+                                   textAlignment="CENTER" styleClass="donut-sublabel"/>
+                        </VBox>
+                    </StackPane>
+
+                    <VBox spacing="10.0" alignment="CENTER_LEFT" minWidth="0.0" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <Circle radius="5.0" styleClass="legend-dot-core"/>
+                            <VBox spacing="1.0">
+                                <Label text="Core" styleClass="legend-title"/>
+                                <Label fx:id="coreLegendLabel" text="0 (0%)" styleClass="legend-value"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <Circle radius="5.0" styleClass="legend-dot-elective"/>
+                            <VBox spacing="1.0">
+                                <Label text="Elective" styleClass="legend-title"/>
+                                <Label fx:id="electiveLegendLabel" text="0 (0%)" styleClass="legend-value"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <Circle radius="5.0" styleClass="legend-dot-lab"/>
+                            <VBox spacing="1.0">
+                                <Label text="Lab" styleClass="legend-title"/>
+                                <Label fx:id="labLegendLabel" text="0 (0%)" styleClass="legend-value"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Card 2: GPA Distribution (Bar Chart) -->
+            <VBox spacing="8.0" minWidth="0.0" GridPane.columnIndex="1" styleClass="card">
+                <Label text="GPA Distribution" styleClass="section-title"/>
+                <BarChart fx:id="gpaBarChart" legendVisible="false" animated="false"
+                          minWidth="0.0" prefHeight="166.0" minHeight="156.0" VBox.vgrow="ALWAYS" styleClass="gpa-bar-chart">
+                    <xAxis>
+                        <CategoryAxis fx:id="gpaXAxis"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="gpaYAxis" minorTickVisible="false" forceZeroInRange="true"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Card 3: Upcoming Timetable -->
+            <VBox spacing="8.0" minWidth="0.0" GridPane.columnIndex="2" styleClass="card">
+                <HBox alignment="CENTER_LEFT" spacing="8.0" minWidth="0.0">
+                    <Label text="Upcoming Timetable" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Hyperlink text="View All →" onAction="#onViewAllTimetable" styleClass="card-link"/>
+                </HBox>
+                <VBox fx:id="upcomingTimetableBox" spacing="7.0" minWidth="0.0" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </GridPane>
+
+        <!-- Row 4: Recent Activity (65%) & Quick Actions (35%) -->
+        <GridPane hgap="14.0" minWidth="0.0" maxWidth="Infinity">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="65.0" hgrow="ALWAYS" minWidth="0.0"/>
+                <ColumnConstraints percentWidth="35.0" hgrow="ALWAYS" minWidth="0.0"/>
+            </columnConstraints>
+
+            <!-- Live Notifications & Recent Activity -->
+            <VBox spacing="10.0" minWidth="0.0" GridPane.columnIndex="0" styleClass="card">
+                <HBox alignment="CENTER_LEFT" spacing="8.0" minWidth="0.0">
+                    <Label text="Recent Activity &amp; Notifications" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Hyperlink text="View All →" onAction="#onViewAllActivity" styleClass="card-link"/>
+                </HBox>
+                <ListView fx:id="notificationsListView" minWidth="0.0" prefHeight="166.0" minHeight="150.0"
+                          VBox.vgrow="ALWAYS" styleClass="activity-list"/>
+            </VBox>
+
+            <!-- Quick Actions (2x2 Grid) -->
+            <VBox spacing="10.0" minWidth="0.0" GridPane.columnIndex="1" styleClass="card">
+                <Label text="Quick Actions" styleClass="section-title"/>
+                <GridPane hgap="10.0" vgap="10.0" minWidth="0.0" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints percentHeight="50.0" vgrow="ALWAYS"/>
+                        <RowConstraints percentHeight="50.0" vgrow="ALWAYS"/>
+                    </rowConstraints>
+
+                    <Button text="Add Student" contentDisplay="TOP" graphicTextGap="8.0"
+                            maxWidth="Infinity" maxHeight="Infinity"
+                            GridPane.columnIndex="0" GridPane.rowIndex="0"
+                            onAction="#onQuickAddStudent" styleClass="quick-action-tile">
+                        <graphic>
+                            <SVGPath content="M15 12 C17.2 12 19 10.2 19 8 C19 5.8 17.2 4 15 4 C12.8 4 11 5.8 11 8 C11 10.2 12.8 12 15 12 Z M6 10 V7 H4 V10 H1 V12 H4 V15 H6 V12 H9 V10 Z M15 14 C12.3 14 7 15.3 7 18 V20 H23 V18 C23 15.3 17.7 14 15 14 Z"
+                                     scaleX="0.92" scaleY="0.92" styleClass="quick-action-icon"/>
+                        </graphic>
+                    </Button>
+
+                    <Button text="Add Course" contentDisplay="TOP" graphicTextGap="8.0"
+                            maxWidth="Infinity" maxHeight="Infinity"
+                            GridPane.columnIndex="1" GridPane.rowIndex="0"
+                            onAction="#onQuickAddCourse" styleClass="quick-action-tile">
+                        <graphic>
+                            <SVGPath content="M4 4 H10 C11.1 4 12 4.9 12 6 V19 C12 18.2 11.1 17.5 10 17.5 H4 Z M20 4 H14 C12.9 4 12 4.9 12 6 V19 C12 18.2 12.9 17.5 14 17.5 H20 Z"
+                                     scaleX="0.92" scaleY="0.92" styleClass="quick-action-icon"/>
+                        </graphic>
+                    </Button>
+
+                    <Button text="Register Student" contentDisplay="TOP" graphicTextGap="8.0"
+                            maxWidth="Infinity" maxHeight="Infinity"
+                            GridPane.columnIndex="0" GridPane.rowIndex="1"
+                            onAction="#onQuickRegisterStudent" styleClass="quick-action-tile">
+                        <graphic>
+                            <SVGPath content="M9 3 H15 V5 H19 V21 H5 V5 H9 Z M9 11 L11 13 L15.5 8.5"
+                                     scaleX="0.92" scaleY="0.92" styleClass="quick-action-icon-stroke"/>
+                        </graphic>
+                    </Button>
+
+                    <Button text="Manage Grades" contentDisplay="TOP" graphicTextGap="8.0"
+                            maxWidth="Infinity" maxHeight="Infinity"
+                            GridPane.columnIndex="1" GridPane.rowIndex="1"
+                            onAction="#onQuickManageGrades" styleClass="quick-action-tile">
+                        <graphic>
+                            <SVGPath content="M12 3 L2 8.5 L12 14 L22 8.5 Z M6 11.5 V16.5 C6 18 8.7 19.5 12 19.5 C15.3 19.5 18 18 18 16.5 V11.5"
+                                     scaleX="0.92" scaleY="0.92" styleClass="quick-action-icon"/>
+                        </graphic>
+                    </Button>
+                </GridPane>
+            </VBox>
+        </GridPane>
+
+    </VBox>
+</ScrollPane>

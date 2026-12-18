@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.university.ui.controller.GradesController"
+      spacing="16.0"
+      minWidth="0.0"
+      maxWidth="Infinity"
+      styleClass="page-container">
+
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12.0" minWidth="0.0">
+        <VBox spacing="2.0" minWidth="0.0">
+            <Label text="Grades &amp; GPA" styleClass="page-title"/>
+            <Label text="Record assessment scores and track weighted GPA"
+                   styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <!-- Top Control Bar Card: Student Selector, Live GPA Badge & Strategy Switcher -->
+    <HBox alignment="CENTER_LEFT" spacing="14.0" minWidth="0.0" styleClass="card">
+        <Label text="Student:" styleClass="form-label"/>
+        <ComboBox fx:id="studentComboBox" promptText="Select a student" prefWidth="240.0" minWidth="160.0"/>
+
+        <Label fx:id="gpaBadgeLabel" text="Weighted GPA (4.0): N/A" styleClass="gpa-pill"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Strategy switcher hidden from the UI (logic kept in GradesController) -->
+        <Label text="Strategy:" styleClass="form-label" visible="false" managed="false"/>
+        <ComboBox fx:id="strategyComboBox" promptText="Select strategy" prefWidth="210.0" minWidth="150.0"
+                  visible="false" managed="false"/>
+    </HBox>
+
+    <!-- Main Two-Card Layout: Enrolled Courses & Grades Table (left) + Grade Entry Form (right) -->
+    <HBox spacing="16.0" minWidth="0.0" VBox.vgrow="ALWAYS">
+
+        <!-- Left Card: Grades TableView -->
+        <VBox spacing="10.0" minWidth="0.0" HBox.hgrow="ALWAYS" styleClass="card">
+            <Label text="Enrolled Courses &amp; Grades" styleClass="section-title"/>
+            <TableView fx:id="gradesTable" minWidth="0.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="codeColumn" text="Code" minWidth="52.0" prefWidth="68.0"/>
+                    <TableColumn fx:id="courseColumn" text="Course" minWidth="90.0" prefWidth="145.0"/>
+                    <TableColumn fx:id="creditsColumn" text="Cr." minWidth="32.0" prefWidth="40.0"/>
+                    <TableColumn fx:id="assignmentsColumn" text="Assign. (20%)" minWidth="48.0" prefWidth="70.0"/>
+                    <TableColumn fx:id="midtermColumn" text="Mid. (30%)" minWidth="48.0" prefWidth="65.0"/>
+                    <TableColumn fx:id="finalExamColumn" text="Final (50%)" minWidth="48.0" prefWidth="65.0"/>
+                    <TableColumn fx:id="scoreColumn" text="Score" minWidth="44.0" prefWidth="58.0"/>
+                    <TableColumn fx:id="resultColumn" text="Result" minWidth="62.0" prefWidth="78.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Right Card: Grade Entry / Edit Form -->
+        <VBox prefWidth="320.0" minWidth="290.0" maxWidth="350.0" spacing="12.0" styleClass="card">
+            <Label text="Grade Entry" styleClass="section-title"/>
+            <Label fx:id="selectedCourseLabel" text="Select an enrolled course to enter grades"
+                   wrapText="true" styleClass="page-subtitle"/>
+
+            <VBox spacing="4.0">
+                <Label text="Assignments (0 - 100, Weight 20%)" styleClass="form-label"/>
+                <TextField fx:id="assignmentsField" promptText="e.g. 85.0"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label text="Midterm (0 - 100, Weight 30%)" styleClass="form-label"/>
+                <TextField fx:id="midtermField" promptText="e.g. 88.0"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label text="Final Exam (0 - 100, Weight 50%)" styleClass="form-label"/>
+                <TextField fx:id="finalExamField" promptText="e.g. 92.0"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="62.0" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="38.0" hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Button fx:id="saveGradeButton" text="Save / Update Grade" maxWidth="Infinity"
+                        GridPane.columnIndex="0" GridPane.rowIndex="0"
+                        onAction="#onSaveGrade" styleClass="primary-button"/>
+
+                <Button text="Clear" maxWidth="Infinity"
+                        GridPane.columnIndex="1" GridPane.rowIndex="0"
+                        onAction="#onClearForm" styleClass="secondary-button"/>
+            </GridPane>
+        </VBox>
+
+    </HBox>
+</VBox>

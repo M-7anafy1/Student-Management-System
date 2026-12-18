@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.university.ui.controller.CoursesController"
+      spacing="16.0"
+      minWidth="0.0"
+      maxWidth="Infinity"
+      styleClass="page-container">
+
+    <!-- Page Header Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12.0" minWidth="0.0">
+        <VBox spacing="2.0" minWidth="0.0">
+            <Label text="Courses" styleClass="page-title"/>
+            <Label text="Manage core, elective, and laboratory course offerings" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="totalCountLabel" text="Total: 0 courses" styleClass="count-pill"/>
+        <HBox alignment="CENTER_LEFT" spacing="8.0" prefWidth="250.0" styleClass="search-box">
+            <SVGPath content="M10.5 3 A7.5 7.5 0 1 0 10.5 18 A7.5 7.5 0 1 0 10.5 3 M16 16 L20.5 20.5"
+                     scaleX="0.72" scaleY="0.72" styleClass="search-icon"/>
+            <TextField fx:id="searchField" promptText="Filter by code or title..."
+                       HBox.hgrow="ALWAYS" styleClass="search-field"/>
+        </HBox>
+    </HBox>
+
+    <!-- Two-Card Split: Courses Table (left) + Course Form (right) -->
+    <HBox spacing="16.0" minWidth="0.0" VBox.vgrow="ALWAYS">
+
+        <!-- Left Card: Courses TableView -->
+        <VBox spacing="10.0" minWidth="0.0" HBox.hgrow="ALWAYS" styleClass="card">
+            <Label text="Course Catalog" styleClass="section-title"/>
+            <TableView fx:id="coursesTable" minWidth="0.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="codeColumn" text="Code" minWidth="55.0" prefWidth="85.0"/>
+                    <TableColumn fx:id="titleColumn" text="Title" minWidth="100.0" prefWidth="210.0"/>
+                    <TableColumn fx:id="creditsColumn" text="Credits" minWidth="50.0" prefWidth="75.0"/>
+                    <TableColumn fx:id="capacityColumn" text="Capacity" minWidth="55.0" prefWidth="80.0"/>
+                    <TableColumn fx:id="typeColumn" text="Type" minWidth="75.0" prefWidth="100.0"/>
+                    <TableColumn fx:id="labHoursColumn" text="Lab Hours" minWidth="60.0" prefWidth="90.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Right Card: Add / Edit Course Form -->
+        <VBox prefWidth="320.0" minWidth="290.0" maxWidth="350.0" spacing="12.0" styleClass="card">
+            <Label fx:id="formModeLabel" text="Add New Course" styleClass="section-title"/>
+
+            <VBox spacing="4.0">
+                <Label text="Course Code" styleClass="form-label"/>
+                <TextField fx:id="codeField" promptText="e.g. CS205"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label text="Course Title" styleClass="form-label"/>
+                <TextField fx:id="titleField" promptText="e.g. Database Systems"/>
+            </VBox>
+
+            <HBox spacing="10.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS" minWidth="0.0">
+                    <Label text="Credit Hours" styleClass="form-label"/>
+                    <TextField fx:id="creditHoursField" promptText="e.g. 3"/>
+                </VBox>
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS" minWidth="0.0">
+                    <Label text="Capacity" styleClass="form-label"/>
+                    <TextField fx:id="capacityField" promptText="e.g. 35"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4.0">
+                <Label text="Course Type" styleClass="form-label"/>
+                <ComboBox fx:id="typeComboBox" promptText="Select course type" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- Shown only when LAB is selected -->
+            <VBox fx:id="labHoursContainer" spacing="4.0" visible="false" managed="false">
+                <Label text="Lab Hours" styleClass="form-label"/>
+                <TextField fx:id="labHoursField" promptText="e.g. 2"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Button fx:id="addButton" text="Add" maxWidth="Infinity"
+                        GridPane.columnIndex="0" GridPane.rowIndex="0"
+                        onAction="#onAddCourse" styleClass="primary-button"/>
+
+                <Button fx:id="updateButton" text="Update" maxWidth="Infinity"
+                        GridPane.columnIndex="1" GridPane.rowIndex="0"
+                        onAction="#onUpdateCourse" styleClass="primary-button"/>
+
+                <Button fx:id="deleteButton" text="Delete" maxWidth="Infinity"
+                        GridPane.columnIndex="0" GridPane.rowIndex="1"
+                        onAction="#onDeleteCourse" styleClass="danger-button"/>
+
+                <Button text="Clear / New" maxWidth="Infinity"
+                        GridPane.columnIndex="1" GridPane.rowIndex="1"
+                        onAction="#onClearForm" styleClass="secondary-button"/>
+            </GridPane>
+        </VBox>
+
+    </HBox>
+</VBox>

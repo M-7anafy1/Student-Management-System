@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.university.ui.controller.RegistrationController"
+      spacing="16.0"
+      minWidth="0.0"
+      maxWidth="Infinity"
+      styleClass="page-container">
+
+    <!-- Page Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12.0" minWidth="0.0">
+        <VBox spacing="2.0" minWidth="0.0">
+            <Label text="Course Registration" styleClass="page-title"/>
+            <Label text="Enroll students in available courses or drop existing enrollments" styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <!-- Top Student Selector & Live Credit Load Card -->
+    <HBox alignment="CENTER_LEFT" spacing="14.0" minWidth="0.0" styleClass="card">
+        <Label text="Active Student:" styleClass="form-label"/>
+        <ComboBox fx:id="studentComboBox" promptText="Select a student" prefWidth="340.0" minWidth="200.0"/>
+        <Label fx:id="studentTypeBadge" text="" visible="false" managed="false" styleClass="type-pill"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="creditSummaryLabel" text="Credits: 0 / 0" styleClass="credit-pill"/>
+    </HBox>
+
+    <!-- Two-Panel Split: Available Courses (55%) & Enrolled Courses (45%) -->
+    <GridPane hgap="16.0" minWidth="0.0" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="55.0" hgrow="ALWAYS" minWidth="0.0"/>
+            <ColumnConstraints percentWidth="45.0" hgrow="ALWAYS" minWidth="0.0"/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints vgrow="ALWAYS"/>
+        </rowConstraints>
+
+        <!-- Left Card: Available Courses -->
+        <VBox spacing="12.0" minWidth="0.0" GridPane.columnIndex="0" styleClass="card">
+            <HBox alignment="CENTER_LEFT" spacing="10.0" minWidth="0.0">
+                <Label text="Available Courses" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox alignment="CENTER_LEFT" spacing="6.0" prefWidth="200.0" minWidth="130.0" styleClass="search-box">
+                    <SVGPath content="M10.5 3 A7.5 7.5 0 1 0 10.5 18 A7.5 7.5 0 1 0 10.5 3 M16 16 L20.5 20.5"
+                             scaleX="0.72" scaleY="0.72" styleClass="search-icon"/>
+                    <TextField fx:id="courseSearchField" promptText="Filter code or title..."
+                               HBox.hgrow="ALWAYS" styleClass="search-field"/>
+                </HBox>
+            </HBox>
+
+            <TableView fx:id="availableCoursesTable" minWidth="0.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="availCodeColumn" text="Code" minWidth="55.0" prefWidth="75.0"/>
+                    <TableColumn fx:id="availTitleColumn" text="Title" minWidth="110.0" prefWidth="175.0"/>
+                    <TableColumn fx:id="availCreditsColumn" text="Cr." minWidth="40.0" prefWidth="50.0"/>
+                    <TableColumn fx:id="availSeatsColumn" text="Seats" minWidth="55.0" prefWidth="65.0"/>
+                    <TableColumn fx:id="availTypeColumn" text="Type" minWidth="75.0" prefWidth="90.0"/>
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="enrollButton" text="Enroll Selected Course"
+                        onAction="#onEnrollSelected" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+
+        <!-- Right Card: Enrolled Courses for Selected Student -->
+        <VBox spacing="12.0" minWidth="0.0" GridPane.columnIndex="1" styleClass="card">
+            <HBox alignment="CENTER_LEFT" spacing="10.0" minWidth="0.0">
+                <Label text="Enrolled Courses" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="enrolledCountLabel" text="0 enrolled" styleClass="page-subtitle"/>
+            </HBox>
+
+            <TableView fx:id="enrolledCoursesTable" minWidth="0.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="enrolledCodeColumn" text="Code" minWidth="55.0" prefWidth="75.0"/>
+                    <TableColumn fx:id="enrolledTitleColumn" text="Title" minWidth="115.0" prefWidth="165.0"/>
+                    <TableColumn fx:id="enrolledCreditsColumn" text="Cr." minWidth="40.0" prefWidth="50.0"/>
+                    <TableColumn fx:id="enrolledTypeColumn" text="Type" minWidth="75.0" prefWidth="85.0"/>
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="dropButton" text="Drop Selected Course"
+                        onAction="#onDropSelected" styleClass="danger-button"/>
+            </HBox>
+        </VBox>
+    </GridPane>
+
+</VBox>
